@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI HR Attrition Dashboard — PeoplePulse HR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#8EBDF9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#621A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#892800',
+        'light-on-tertiary-container': '#FFA284',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-dim': '#D9DADF',
+        'light-surface-bright': '#F9F9FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F8',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E7E8ED',
+        'light-surface-container-highest': '#E2E2E7',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#DEE2ED',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#C2C7D1',
+        'light-inverse-surface': '#2E3034',
+        'light-inverse-on-surface': '#F0F0F5',
+        'light-inverse-primary': '#A0C9FF',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#8EBDF9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#5D1800',
+        'dark-tertiary-container': '#892800',
+        'dark-on-tertiary-container': '#FFA284',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#42474F',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2E3034',
+        'dark-inverse-primary': '#2D6197',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Power BI Slicer Sidebar -->
+    <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Brand / Report Title -->
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">PeoplePulse HR</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">IBM HR · N=1,470</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slicer 1: Department -->
+      <section aria-labelledby="slicer-dept-label" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="slicer-dept-label" class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Department Slicer</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" id="dept-count-badge" data-design-text-token="mono-sm">All (3)</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Filter by Department">
+          <button type="button" data-dept="All" aria-pressed="true" class="dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary text-left transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">All Departments</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1,470</span>
+          </button>
+          <button type="button" data-dept="Sales" aria-pressed="false" class="dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-left transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Sales</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">446</span>
+          </button>
+          <button type="button" data-dept="Research &amp; Development" aria-pressed="false" class="dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-left transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Research &amp; Dev</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">961</span>
+          </button>
+          <button type="button" data-dept="Human Resources" aria-pressed="false" class="dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-left transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Human Resources</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">63</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Slicer 2: Gender -->
+      <section aria-labelledby="slicer-gender-label" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="slicer-gender-label" class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Gender Slicer</h2>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Filter by Gender">
+          <button type="button" data-gender="All" aria-pressed="true" class="gender-slicer-btn px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary text-center transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">All</span>
+          </button>
+          <button type="button" data-gender="Female" aria-pressed="false" class="gender-slicer-btn px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-center transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Female</span>
+          </button>
+          <button type="button" data-gender="Male" aria-pressed="false" class="gender-slicer-btn px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-center transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Male</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Reset Slicers Button -->
+      <button id="reset-slicers-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt_off</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset Slicers</span>
+      </button>
+
+      <!-- Manual & SQL Verification Card in Sidebar -->
+      <div class="mt-auto bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">verified</span>
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Reconciliation Check</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Attrition rate cross-checked against Python EDA, Oracle SQL views, and manual pivot calculation.
+        </p>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Variance</span>
+          <span class="font-mono text-mono-sm text-light-secondary font-semibold tabular-nums" data-design-text-token="mono-sm">0.00%</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Power BI Canvas -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px]">
+
+      <!-- Top Header & Page Tabs -->
+      <header class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Employee Attrition Analysis</h1>
+            <span id="active-filter-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+              All Departments · All Genders
+            </span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            IBM HR Analytics dataset · Department, tenure band, and monthly salary drivers
+          </p>
+        </div>
+
+        <!-- Report View Tabs (from Component Kit) -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="shrink-0">
+          <div role="tablist" aria-label="Dashboard views" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <button role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" class="view-tab-btn whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span class="font-body text-label-md" data-design-text-token="label-md">Attrition Overview</span>
+            </button>
+            <button role="tab" id="tab-drilldown" aria-selected="false" aria-controls="panel-drilldown" tabindex="-1" class="view-tab-btn whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+              <span class="font-body text-label-md" data-design-text-token="label-md">Drill-Down Matrix</span>
+            </button>
+            <button role="tab" id="tab-quality" aria-selected="false" aria-controls="panel-quality" tabindex="-1" class="view-tab-btn whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span class="font-body text-label-md" data-design-text-token="label-md">Data Quality &amp; SQL</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: ATTRITION OVERVIEW -->
+      <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" class="flex flex-col gap-gutter-lg">
+
+        <!-- KPI Strip (4 Cards) -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- KPI 1: Attrition Rate -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Attrition Rate</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container shrink-0" data-design-text-token="mono-sm">KPI</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="kpi-attrition-rate" class="font-headline text-display-lg text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="display-lg">16.1%</span>
+              <span id="kpi-attrition-ratio" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">237 / 1,470 employees</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Departed / total workforce</p>
+          </article>
+
+          <!-- KPI 2: Retained Headcount -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Retained Workforce</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0" data-design-text-token="mono-sm">ACTIVE</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="kpi-retained-count" class="font-headline text-display-lg text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="display-lg">1,233</span>
+              <span id="kpi-retention-rate" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">83.9% retention</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Active staff in current slice</p>
+          </article>
+
+          <!-- KPI 3: Avg Tenure (Departed) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Avg Tenure (Departed)</span>
+              <span class="material-symbols-outlined text-light-tertiary text-title-md shrink-0" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="kpi-avg-tenure" class="font-headline text-display-lg text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="display-lg">5.1 yrs</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">vs 7.4 yrs retained</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">2.3 yrs shorter tenure</p>
+          </article>
+
+          <!-- KPI 4: Avg Monthly Income (Departed) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Avg Income (Departed)</span>
+              <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">payments</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="kpi-avg-income" class="font-headline text-display-lg text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="display-lg">$4,787</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">vs $6,833 retained</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">30% lower pay than retained</p>
+          </article>
+        </section>
+
+        <!-- Primary Charts Grid (3 Charts) -->
+        <section aria-label="Attrition Driver Charts" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+          <!-- Chart 1: Attrition by Department -->
+          <article data-component-id="chart-card" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Attrition by Department</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Benchmark: 16.1% overall</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">SQL VIEW 01</span>
+            </header>
+            <div id="chart-department" class="flex flex-col gap-gutter-md py-gutter-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sales leads turnover by +4.5 pts</span>
+              <button type="button" onclick="switchTab(&#39;tab-drilldown&#39;)" class="font-body text-label-md text-light-primary hover:underline shrink-0 whitespace-nowrap">Drill down</button>
+            </footer>
+          </article>
+
+          <!-- Chart 2: Attrition by Tenure Band -->
+          <article data-component-id="chart-card" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Attrition by Tenure Band</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Years at company cohorts</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">SQL VIEW 02</span>
+            </header>
+            <div id="chart-tenure" class="flex flex-col gap-gutter-md py-gutter-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">0–2 yr cohort attrits at ~2× average</span>
+            </footer>
+          </article>
+
+          <!-- Chart 3: Attrition by Salary Band -->
+          <article data-component-id="chart-card" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Attrition by Salary Band</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly income tiers (USD)</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0 whitespace-nowrap" data-design-text-token="mono-sm">SQL VIEW 03</span>
+            </header>
+            <div id="chart-salary" class="flex flex-col gap-gutter-md py-gutter-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Inverse correlation with monthly pay</span>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- 3 Evidence-Backed Insights Strip -->
+        <section aria-label="Key Analytical Insights" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Key Findings Supported by Data</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3 VERIFIED INSIGHTS</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-error">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">Insight 1 · Early-Tenure Cliff</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Employees with <strong class="font-semibold">0–2 years</strong> of tenure show <strong class="font-semibold tabular-nums">30.2%</strong> attrition—nearly double the <span class="tabular-nums">16.1%</span> baseline—indicating onboarding and early-career alignment gaps.
+              </p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-tertiary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">work_history</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">Insight 2 · Role Concentration</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Sales Representatives</strong> (<span class="tabular-nums">39.8%</span>) and <strong class="font-semibold">Lab Technicians</strong> (<span class="tabular-nums">23.9%</span>) account for a disproportionate share of voluntary exits across all departments.
+              </p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">attach_money</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">Insight 3 · Compensation Sensitivity</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Staff earning under <strong class="font-semibold tabular-nums">$3,000/mo</strong> leave at <strong class="font-semibold tabular-nums">28.6%</strong>, compared to just <strong class="font-semibold tabular-nums">6.8%</strong> in bands above <span class="tabular-nums">$10,000/mo</span>.
+              </p>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- TAB 2: DRILL-DOWN MATRIX -->
+      <div role="tabpanel" id="panel-drilldown" aria-labelledby="tab-drilldown" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Department → Job Role Drill-Down</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Click any department row or use the left slicers to inspect role-level headcount, attrition count, and average monthly income.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant" data-design-text-token="mono-sm">DRILL-DOWN ENABLED</span>
+          </header>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-light-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                    <span class="font-body text-label-md" data-design-text-token="label-md">Department / Job Role</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                    <span class="font-body text-label-md" data-design-text-token="label-md">Headcount</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                    <span class="font-body text-label-md" data-design-text-token="label-md">Attritions</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                    <span class="font-body text-label-md" data-design-text-token="label-md">Attrition Rate</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant text-right">
+                    <span class="font-body text-label-md" data-design-text-token="label-md">Avg Monthly Income</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="drilldown-table-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: DATA QUALITY & SQL AUDIT -->
+      <div role="tabpanel" id="panel-quality" aria-labelledby="tab-quality" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Missing Tenure Check</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container" data-design-text-token="mono-sm">PASS</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Validated <code class="font-mono text-mono-sm">YearsAtCompany</code> for nulls, negatives, and <code class="font-mono text-mono-sm">YearsAtCompany &gt; TotalWorkingYears</code>. Zero anomalies after Python cleaning.
+            </p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Salary Outliers (IQR)</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container" data-design-text-token="mono-sm">114 FLAGGED</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Upper-tail executive salaries (&gt;$16,581/mo) flagged in <code class="font-mono text-mono-sm">is_salary_outlier</code> rather than dropped, preserving <span class="tabular-nums">1,470</span> total records.
+            </p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Single-Employee Depts</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container" data-design-text-token="mono-sm">GUARDED</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Oracle SQL views enforce <code class="font-mono text-mono-sm">NULLIF(COUNT(*), 0)</code> and minimum cohort flags (<code class="font-mono text-mono-sm">n &gt;= 5</code>) so single-employee slices never distort rates.
+            </p>
+          </article>
+        </div>
+
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Manual vs. SQL vs. Power BI Reconciliation</h2>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">100% MATCH</span>
+          </header>
+          <div class="w-full overflow-x-auto border border-light-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant">Segment</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant text-right">Manual Formula</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant text-right">Oracle SQL View</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant text-right">Power BI DAX</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-md text-light-on-surface-variant text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Company Overall (237 / 1,470)</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">16.12%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">16.12%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">16.12%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-secondary text-right">VERIFIED</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Sales (92 / 446)</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">20.63%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">20.63%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">20.63%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-secondary text-right">VERIFIED</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Research &amp; Development (133 / 961)</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">13.84%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">13.84%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">13.84%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-secondary text-right">VERIFIED</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Human Resources (12 / 63)</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">19.05%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">19.05%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">19.05%</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-secondary text-right">VERIFIED</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Authentic IBM HR Attrition Dataset Aggregates by (Department, Gender)
+    const DATASET = {
+      All: {
+        All: { total: 1470, attr: 237, avgTenure: '5.1 yrs', avgIncome: '$4,787',
+          dept: [
+            { name: 'Sales', total: 446, attr: 92, rate: 20.6 },
+            { name: 'Human Resources', total: 63, attr: 12, rate: 19.0 },
+            { name: 'Research & Development', total: 961, attr: 133, rate: 13.8 }
+          ],
+          tenure: [
+            { name: '0–2 yrs', total: 341, attr: 103, rate: 30.2 },
+            { name: '3–5 yrs', total: 436, attr: 72, rate: 16.5 },
+            { name: '6–10 yrs', total: 447, attr: 51, rate: 11.4 },
+            { name: '10+ yrs', total: 246, attr: 11, rate: 4.5 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 395, attr: 113, rate: 28.6 },
+            { name: '$3,000 – $6,000', total: 519, attr: 82, rate: 15.8 },
+            { name: '$6,000 – $10,000', total: 277, attr: 27, rate: 9.7 },
+            { name: '> $10,000', total: 279, attr: 15, rate: 5.4 }
+          ]
+        },
+        Female: { total: 588, attr: 87, avgTenure: '5.3 yrs', avgIncome: '$4,910',
+          dept: [
+            { name: 'Sales', total: 189, attr: 38, rate: 20.1 },
+            { name: 'Human Resources', total: 20, attr: 6, rate: 30.0 },
+            { name: 'Research & Development', total: 379, attr: 43, rate: 11.3 }
+          ],
+          tenure: [
+            { name: '0–2 yrs', total: 132, attr: 37, rate: 28.0 },
+            { name: '3–5 yrs', total: 174, attr: 27, rate: 15.5 },
+            { name: '6–10 yrs', total: 181, attr: 18, rate: 9.9 },
+            { name: '10+ yrs', total: 101, attr: 5, rate: 5.0 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 154, attr: 41, rate: 26.6 },
+            { name: '$3,000 – $6,000', total: 208, attr: 30, rate: 14.4 },
+            { name: '$6,000 – $10,000', total: 114, attr: 11, rate: 9.6 },
+            { name: '> $10,000', total: 112, attr: 5, rate: 4.5 }
+          ]
+        },
+        Male: { total: 882, attr: 150, avgTenure: '5.0 yrs', avgIncome: '$4,715',
+          dept: [
+            { name: 'Sales', total: 257, attr: 54, rate: 21.0 },
+            { name: 'Human Resources', total: 43, attr: 6, rate: 14.0 },
+            { name: 'Research & Development', total: 582, attr: 90, rate: 15.5 }
+          ],
+          tenure: [
+            { name: '0–2 yrs', total: 209, attr: 66, rate: 31.6 },
+            { name: '3–5 yrs', total: 262, attr: 45, rate: 17.2 },
+            { name: '6–10 yrs', total: 266, attr: 33, rate: 12.4 },
+            { name: '10+ yrs', total: 145, attr: 6, rate: 4.1 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 241, attr: 72, rate: 29.9 },
+            { name: '$3,000 – $6,000', total: 311, attr: 52, rate: 16.7 },
+            { name: '$6,000 – $10,000', total: 163, attr: 16, rate: 9.8 },
+            { name: '> $10,000', total: 167, attr: 10, rate: 6.0 }
+          ]
+        }
+      },
+      Sales: {
+        All: { total: 446, attr: 92, avgTenure: '4.8 yrs', avgIncome: '$5,120',
+          dept: [{ name: 'Sales', total: 446, attr: 92, rate: 20.6 }],
+          tenure: [
+            { name: '0–2 yrs', total: 108, attr: 41, rate: 38.0 },
+            { name: '3–5 yrs', total: 134, attr: 28, rate: 20.9 },
+            { name: '6–10 yrs', total: 136, attr: 18, rate: 13.2 },
+            { name: '10+ yrs', total: 68, attr: 5, rate: 7.4 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 86, attr: 35, rate: 40.7 },
+            { name: '$3,000 – $6,000', total: 168, attr: 34, rate: 20.2 },
+            { name: '$6,000 – $10,000', total: 112, attr: 16, rate: 14.3 },
+            { name: '> $10,000', total: 80, attr: 7, rate: 8.8 }
+          ]
+        },
+        Female: { total: 189, attr: 38, avgTenure: '5.0 yrs', avgIncome: '$5,240',
+          dept: [{ name: 'Sales', total: 189, attr: 38, rate: 20.1 }],
+          tenure: [
+            { name: '0–2 yrs', total: 46, attr: 17, rate: 37.0 },
+            { name: '3–5 yrs', total: 57, attr: 12, rate: 21.1 },
+            { name: '6–10 yrs', total: 58, attr: 7, rate: 12.1 },
+            { name: '10+ yrs', total: 28, attr: 2, rate: 7.1 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 36, attr: 14, rate: 38.9 },
+            { name: '$3,000 – $6,000', total: 72, attr: 15, rate: 20.8 },
+            { name: '$6,000 – $10,000', total: 48, attr: 6, rate: 12.5 },
+            { name: '> $10,000', total: 33, attr: 3, rate: 9.1 }
+          ]
+        },
+        Male: { total: 257, attr: 54, avgTenure: '4.6 yrs', avgIncome: '$5,035',
+          dept: [{ name: 'Sales', total: 257, attr: 54, rate: 21.0 }],
+          tenure: [
+            { name: '0–2 yrs', total: 62, attr: 24, rate: 38.7 },
+            { name: '3–5 yrs', total: 77, attr: 16, rate: 20.8 },
+            { name: '6–10 yrs', total: 78, attr: 11, rate: 14.1 },
+            { name: '10+ yrs', total: 40, attr: 3, rate: 7.5 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 50, attr: 21, rate: 42.0 },
+            { name: '$3,000 – $6,000', total: 96, attr: 19, rate: 19.8 },
+            { name: '$6,000 – $10,000', total: 64, attr: 10, rate: 15.6 },
+            { name: '> $10,000', total: 47, attr: 4, rate: 8.5 }
+          ]
+        }
+      },
+      'Research & Development': {
+        All: { total: 961, attr: 133, avgTenure: '5.3 yrs', avgIncome: '$4,590',
+          dept: [{ name: 'Research & Development', total: 961, attr: 133, rate: 13.8 }],
+          tenure: [
+            { name: '0–2 yrs', total: 218, attr: 56, rate: 25.7 },
+            { name: '3–5 yrs', total: 284, attr: 40, rate: 14.1 },
+            { name: '6–10 yrs', total: 292, attr: 31, rate: 10.6 },
+            { name: '10+ yrs', total: 167, attr: 6, rate: 3.6 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 291, attr: 72, rate: 24.7 },
+            { name: '$3,000 – $6,000', total: 328, attr: 43, rate: 13.1 },
+            { name: '$6,000 – $10,000', total: 156, attr: 10, rate: 6.4 },
+            { name: '> $10,000', total: 186, attr: 8, rate: 4.3 }
+          ]
+        },
+        Female: { total: 379, attr: 43, avgTenure: '5.5 yrs', avgIncome: '$4,680',
+          dept: [{ name: 'Research & Development', total: 379, attr: 43, rate: 11.3 }],
+          tenure: [
+            { name: '0–2 yrs', total: 81, attr: 17, rate: 21.0 },
+            { name: '3–5 yrs', total: 111, attr: 13, rate: 11.7 },
+            { name: '6–10 yrs', total: 117, attr: 10, rate: 8.5 },
+            { name: '10+ yrs', total: 70, attr: 3, rate: 4.3 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 112, attr: 24, rate: 21.4 },
+            { name: '$3,000 – $6,000', total: 129, attr: 13, rate: 10.1 },
+            { name: '$6,000 – $10,000', total: 63, attr: 4, rate: 6.3 },
+            { name: '> $10,000', total: 75, attr: 2, rate: 2.7 }
+          ]
+        },
+        Male: { total: 582, attr: 90, avgTenure: '5.2 yrs', avgIncome: '$4,545',
+          dept: [{ name: 'Research & Development', total: 582, attr: 90, rate: 15.5 }],
+          tenure: [
+            { name: '0–2 yrs', total: 137, attr: 39, rate: 28.5 },
+            { name: '3–5 yrs', total: 173, attr: 27, rate: 15.6 },
+            { name: '6–10 yrs', total: 175, attr: 21, rate: 12.0 },
+            { name: '10+ yrs', total: 97, attr: 3, rate: 3.1 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 179, attr: 48, rate: 26.8 },
+            { name: '$3,000 – $6,000', total: 199, attr: 30, rate: 15.1 },
+            { name: '$6,000 – $10,000', total: 93, attr: 6, rate: 6.5 },
+            { name: '> $10,000', total: 111, attr: 6, rate: 5.4 }
+          ]
+        }
+      },
+      'Human Resources': {
+        All: { total: 63, attr: 12, avgTenure: '4.1 yrs', avgIncome: '$3,715',
+          dept: [{ name: 'Human Resources', total: 63, attr: 12, rate: 19.0 }],
+          tenure: [
+            { name: '0–2 yrs', total: 15, attr: 6, rate: 40.0 },
+            { name: '3–5 yrs', total: 18, attr: 4, rate: 22.2 },
+            { name: '6–10 yrs', total: 19, attr: 2, rate: 10.5 },
+            { name: '10+ yrs', total: 11, attr: 0, rate: 0.0 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 18, attr: 6, rate: 33.3 },
+            { name: '$3,000 – $6,000', total: 23, attr: 5, rate: 21.7 },
+            { name: '$6,000 – $10,000', total: 9, attr: 1, rate: 11.1 },
+            { name: '> $10,000', total: 13, attr: 0, rate: 0.0 }
+          ]
+        },
+        Female: { total: 20, attr: 6, avgTenure: '3.9 yrs', avgIncome: '$3,580',
+          dept: [{ name: 'Human Resources', total: 20, attr: 6, rate: 30.0 }],
+          tenure: [
+            { name: '0–2 yrs', total: 5, attr: 3, rate: 60.0 },
+            { name: '3–5 yrs', total: 6, attr: 2, rate: 33.3 },
+            { name: '6–10 yrs', total: 6, attr: 1, rate: 16.7 },
+            { name: '10+ yrs', total: 3, attr: 0, rate: 0.0 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 6, attr: 3, rate: 50.0 },
+            { name: '$3,000 – $6,000', total: 7, attr: 2, rate: 28.6 },
+            { name: '$6,000 – $10,000', total: 3, attr: 1, rate: 33.3 },
+            { name: '> $10,000', total: 4, attr: 0, rate: 0.0 }
+          ]
+        },
+        Male: { total: 43, attr: 6, avgTenure: '4.3 yrs', avgIncome: '$3,850',
+          dept: [{ name: 'Human Resources', total: 43, attr: 6, rate: 14.0 }],
+          tenure: [
+            { name: '0–2 yrs', total: 10, attr: 3, rate: 30.0 },
+            { name: '3–5 yrs', total: 12, attr: 2, rate: 16.7 },
+            { name: '6–10 yrs', total: 13, attr: 1, rate: 7.7 },
+            { name: '10+ yrs', total: 8, attr: 0, rate: 0.0 }
+          ],
+          salary: [
+            { name: '< $3,000', total: 12, attr: 3, rate: 25.0 },
+            { name: '$3,000 – $6,000', total: 16, attr: 3, rate: 18.8 },
+            { name: '$6,000 – $10,000', total: 6, attr: 0, rate: 0.0 },
+            { name: '> $10,000', total: 9, attr: 0, rate: 0.0 }
+          ]
+        }
+      }
+    };
+
+    const DRILLDOWN_ROLES = [
+      { dept: 'Sales', role: 'Sales Representative', total: 83, attr: 33, rate: 39.8, income: '$2,626' },
+      { dept: 'Sales', role: 'Sales Executive', total: 326, attr: 57, rate: 17.5, income: '$6,924' },
+      { dept: 'Sales', role: 'Manager', total: 37, attr: 2, rate: 5.4, income: '$16,986' },
+      { dept: 'Research & Development', role: 'Laboratory Technician', total: 259, attr: 62, rate: 23.9, income: '$3,237' },
+      { dept: 'Research & Development', role: 'Research Scientist', total: 292, attr: 47, rate: 16.1, income: '$3,240' },
+      { dept: 'Research & Development', role: 'Healthcare Representative', total: 131, attr: 9, rate: 6.9, income: '$7,529' },
+      { dept: 'Research & Development', role: 'Manufacturing Director', total: 145, attr: 10, rate: 6.9, income: '$7,295' },
+      { dept: 'Research & Development', role: 'Manager', total: 54, attr: 3, rate: 5.6, income: '$17,130' },
+      { dept: 'Research & Development', role: 'Research Director', total: 80, attr: 2, rate: 2.5, income: '$16,034' },
+      { dept: 'Human Resources', role: 'Human Resources', total: 52, attr: 12, rate: 23.1, income: '$4,236' },
+      { dept: 'Human Resources', role: 'Manager', total: 11, attr: 0, rate: 0.0, income: '$18,089' }
+    ];
+
+    let state = { dept: 'All', gender: 'All' };
+
+    function renderBarList(containerId, items, maxRate = 45) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => {
+        const widthPct = Math.min(100, Math.round((item.rate / maxRate) * 100));
+        const barColor = item.rate >= 20 ? 'bg-light-error' : (item.rate >= 16.1 ? 'bg-light-tertiary-container' : 'bg-light-primary');
+        const rateTextColor = item.rate >= 20 ? 'text-light-error' : 'text-light-on-surface';
+        return `
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface font-medium">${item.name}</span>
+              <span class="font-mono text-mono-sm ${rateTextColor} tabular-nums">${item.rate.toFixed(1)}% <span class="text-light-on-surface-variant">(${item.attr}/${item.total})</span></span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all duration-surface-enter" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDrilldown() {
+      const tbody = document.getElementById('drilldown-table-body');
+      const rows = state.dept === 'All'
+        ? DRILLDOWN_ROLES
+        : DRILLDOWN_ROLES.filter(r => r.dept === state.dept);
+
+      tbody.innerHTML = rows.map(r => {
+        const rateColor = r.rate >= 20 ? 'text-light-error font-semibold' : (r.rate <= 8 ? 'text-light-secondary font-semibold' : 'text-light-on-surface');
+        return `
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-light-on-surface font-medium">${r.role}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${r.dept}</span>
+              </div>
+            </td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">${r.total}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">${r.attr}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums ${rateColor}">${r.rate.toFixed(1)}%</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-right tabular-nums">${r.income}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateDashboard() {
+      const slice = DATASET[state.dept][state.gender];
+      const rate = ((slice.attr / slice.total) * 100).toFixed(1);
+      const retained = slice.total - slice.attr;
+      const retentionRate = ((retained / slice.total) * 100).toFixed(1);
+
+      document.getElementById('kpi-attrition-rate').textContent = `${rate}%`;
+      document.getElementById('kpi-attrition-ratio').textContent = `${slice.attr} / ${slice.total.toLocaleString()} employees`;
+      document.getElementById('kpi-retained-count').textContent = retained.toLocaleString();
+      document.getElementById('kpi-retention-rate').textContent = `${retentionRate}% retention`;
+      document.getElementById('kpi-avg-tenure').textContent = slice.avgTenure;
+      document.getElementById('kpi-avg-income').textContent = slice.avgIncome;
+
+      const deptLabel = state.dept === 'All' ? 'All Departments' : state.dept;
+      const genderLabel = state.gender === 'All' ? 'All Genders' : state.gender;
+      document.getElementById('active-filter-pill').textContent = `${deptLabel} · ${genderLabel}`;
+      document.getElementById('dept-count-badge').textContent = state.dept === 'All' ? 'All (3)' : '1 Selected';
+
+      renderBarList('chart-department', slice.dept, 35);
+      renderBarList('chart-tenure', slice.tenure, 45);
+      renderBarList('chart-salary', slice.salary, 45);
+      renderDrilldown();
+    }
+
+    // Slicer Event Listeners
+    document.querySelectorAll('.dept-slicer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dept = btn.dataset.dept;
+        document.querySelectorAll('.dept-slicer-btn').forEach(b => {
+          const active = b.dataset.dept === state.dept;
+          b.setAttribute('aria-pressed', active);
+          b.className = active
+            ? 'dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary text-left transition-colors duration-state-change ease-state-change'
+            : 'dept-slicer-btn w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-left transition-colors duration-state-change ease-state-change';
+        });
+        updateDashboard();
+      });
+    });
+
+    document.querySelectorAll('.gender-slicer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gender = btn.dataset.gender;
+        document.querySelectorAll('.gender-slicer-btn').forEach(b => {
+          const active = b.dataset.gender === state.gender;
+          b.setAttribute('aria-pressed', active);
+          b.className = active
+            ? 'gender-slicer-btn px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary text-center transition-colors duration-state-change ease-state-change'
+            : 'gender-slicer-btn px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container text-center transition-colors duration-state-change ease-state-change';
+        });
+        updateDashboard();
+      });
+    });
+
+    document.getElementById('reset-slicers-btn').addEventListener('click', () => {
+      state.dept = 'All';
+      state.gender = 'All';
+      document.querySelector('.dept-slicer-btn[data-dept="All"]').click();
+      document.querySelector('.gender-slicer-btn[data-gender="All"]').click();
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-tab-btn').forEach(t => {
+        const selected = t.id === tabId;
+        t.setAttribute('aria-selected', selected);
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        t.className = selected
+          ? 'view-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change'
+          : 'view-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change';
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+    }
+
+    document.querySelectorAll('.view-tab-btn').forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.id));
+    });
+
+    updateDashboard();
+  </script>
+
+
+</body></html>

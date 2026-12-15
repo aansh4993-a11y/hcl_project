@@ -1,0 +1,19 @@
+Total Employees = COUNTROWS(Employees)
+
+Employees Left =
+CALCULATE(
+    COUNTROWS(Employees),
+    Employees[Attrition] = "Yes"
+)
+
+Attrition Rate =
+DIVIDE([Employees Left], [Total Employees], 0)
+
+Attrition Rate % =
+[Attrition Rate] * 100
+
+Average Tenure =
+AVERAGE(Employees[YearsAtCompany])
+
+Average Monthly Income =
+AVERAGE(Employees[MonthlyIncome])
